@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useConfig } from "@/components/providers/ConfigProvider";
 import { usePrefs } from "@/components/providers/PrefsProvider";
 import { BackgroundLayer } from "@/components/site/BackgroundLayer";
+import { BackgroundMusic } from "@/components/site/BackgroundMusic";
 import { TopNav } from "@/components/site/TopNav";
 import { Hero } from "@/components/site/Hero";
 import { ProfileSection } from "@/components/site/ProfileSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen">
       <BackgroundLayer />
+      <BackgroundMusic />
 
       <TopNav onOpenSettings={() => setSettingsOpen(true)} />
 
