@@ -351,20 +351,60 @@ export function TextsTab() {
 
 export function TypographyTab() {
   const { config, update } = useConfig();
-  const typography = config.typography ?? { strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB" };
+  const typography = {
+    strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
+    strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
+    mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32,
+    ...(config.typography ?? {})
+  };
+  const patchTypography = (patch: Partial<typeof typography>) => update((d) => {
+    d.typography = { ...typography, ...patch };
+  });
+  const ColorControl = ({ label, value, onChange, hint }: { label: string; value: string; onChange: (v: string) => void; hint?: string }) => {
+    const valid = /^#[0-9a-fA-F]{6}$/.test(value);
+    return (
+      <label className="block">
+        <span className="field-label">{label}</span>
+        <span className="mt-1.5 flex items-center gap-3 rounded-xl border border-line bg-white/80 p-2.5">
+          <input aria-label={`Pilih ${label}`} type="color" value={valid ? value : "#000000"} onChange={(e) => onChange(e.target.value.toUpperCase())} className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent p-0" />
+          <input aria-label={`Kode warna ${label}`} type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder="#FFFFFF" spellCheck={false} className="min-w-0 flex-1 rounded-lg border border-line bg-white px-3 py-2 font-mono text-sm uppercase text-ink outline-none focus:border-accent" />
+          <span className="h-8 w-8 shrink-0 rounded-lg border border-black/10" style={{ backgroundColor: valid ? value : "transparent" }} />
+        </span>
+        {hint ? <span className="mt-1.5 block text-[11.5px] text-ink-faint">{hint}</span> : null}
+      </label>
+    );
+  };
+  const ShadowControls = ({ title, enabled, color, intensity, onToggle, onColor, onIntensity }: {
+    title: string; enabled: boolean; color: string; intensity: number;
+    onToggle: (v: boolean) => void; onColor: (v: string) => void; onIntensity: (v: number) => void;
+  }) => (
+    <div className="rounded-2xl border border-line bg-white/60 p-4 stack gap-3">
+      <SwitchField label={`Aktifkan shadow ${title}`} description="Bisa dimatikan tanpa mengubah warna teks." checked={enabled} onChange={onToggle} />
+      <ColorControl label={`Warna shadow ${title}`} value={color} onChange={onColor} />
+      <RangeField label={`Intensitas shadow ${title}`} value={intensity} min={0} max={100} step={1} suffix="%" onChange={onIntensity} />
+      <p className="text-xs text-ink-muted">Pratinjau shadow {enabled && intensity > 0 ? "aktif" : "nonaktif"}.</p>
+    </div>
+  );
   return (
     <div className="stack gap-5">
-      <PanelHeader title="Keterbacaan & Warna Teks" description="Atur warna teks utama dan teks penjelasan. Bayangan dan lapisan kontras akan menyesuaikan otomatis dengan background terang atau gelap." />
+      <PanelHeader title="Keterbacaan & Warna Teks" description="Pilih warna dengan kotak warna atau masukkan kode HEX. Atur shadow teks besar dan kecil secara terpisah." />
       <SectionBlock title="Warna teks website">
-        <TextField label="Warna teks besar / utama (HEX)" value={typography.strongColor} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), strongColor: value }; })} hint="Contoh: #171923" />
-        <TextField label="Warna teks kecil / penjelasan (HEX)" value={typography.mutedColor} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), mutedColor: value }; })} hint="Dipakai otomatis pada background terang, contoh #666B78" />
-        <TextField label="Warna teks besar saat background gelap (HEX)" value={typography.strongColorDark} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), strongColorDark: value }; })} hint="Default putih: #FFFFFF" />
-        <TextField label="Warna teks kecil saat background gelap (HEX)" value={typography.mutedColorDark} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), mutedColorDark: value }; })} hint="Default abu-abu terang: #D1D5DB" />
-        <div className="rounded-2xl border border-line bg-white/70 p-4">
-          <p className="text-sm font-semibold" style={{ color: typography.strongColor }}>Contoh teks utama Kessoku Family</p>
-          <p className="mt-1 text-xs" style={{ color: typography.mutedColor }}>Contoh teks kecil sebagai penjelasan akan memakai warna ini.</p>
-          <p className="mt-3 text-[11px] text-ink-muted">Kontras adaptif aktif: bayangan teks dan gradient lembut menyesuaikan tingkat terang background secara otomatis.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ColorControl label="Teks besar saat background terang" value={typography.strongColor} onChange={(v) => patchTypography({ strongColor: v })} />
+          <ColorControl label="Teks kecil saat background terang" value={typography.mutedColor} onChange={(v) => patchTypography({ mutedColor: v })} />
+          <ColorControl label="Teks besar saat background gelap" value={typography.strongColorDark} onChange={(v) => patchTypography({ strongColorDark: v })} />
+          <ColorControl label="Teks kecil saat background gelap" value={typography.mutedColorDark} onChange={(v) => patchTypography({ mutedColorDark: v })} />
         </div>
+        <div className="rounded-2xl border border-line bg-white/70 p-4">
+          <p className="text-sm font-semibold" style={{ color: typography.strongColor, textShadow: typography.strongShadowEnabled && typography.strongShadowIntensity > 0 ? `0 2px 8px ${typography.strongShadowColor}${Math.round(typography.strongShadowIntensity * 2.55).toString(16).padStart(2, "0")}` : "none" }}>Contoh teks besar Kessoku Family</p>
+          <p className="mt-1 text-xs" style={{ color: typography.mutedColor, textShadow: typography.mutedShadowEnabled && typography.mutedShadowIntensity > 0 ? `0 1px 6px ${typography.mutedShadowColor}${Math.round(typography.mutedShadowIntensity * 2.55).toString(16).padStart(2, "0")}` : "none" }}>Contoh teks kecil sebagai penjelasan.</p>
+        </div>
+      </SectionBlock>
+      <SectionBlock title="Shadow teks besar / utama">
+        <ShadowControls title="teks besar" enabled={typography.strongShadowEnabled} color={typography.strongShadowColor} intensity={typography.strongShadowIntensity} onToggle={(v) => patchTypography({ strongShadowEnabled: v })} onColor={(v) => patchTypography({ strongShadowColor: v })} onIntensity={(v) => patchTypography({ strongShadowIntensity: v })} />
+      </SectionBlock>
+      <SectionBlock title="Shadow teks kecil / penjelasan">
+        <ShadowControls title="teks kecil" enabled={typography.mutedShadowEnabled} color={typography.mutedShadowColor} intensity={typography.mutedShadowIntensity} onToggle={(v) => patchTypography({ mutedShadowEnabled: v })} onColor={(v) => patchTypography({ mutedShadowColor: v })} onIntensity={(v) => patchTypography({ mutedShadowIntensity: v })} />
       </SectionBlock>
     </div>
   );
