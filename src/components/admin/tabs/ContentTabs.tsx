@@ -355,6 +355,8 @@ export function TypographyTab() {
     strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
     strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
     mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32,
+    navShadowEnabled: true, navShadowColor: "#000000", navShadowIntensity: 24, navShadowBlur: 8, navShadowSpread: 0, navShadowX: 0, navShadowY: 2,
+    backgroundShadowEnabled: true, backgroundShadowColor: "#000000", backgroundShadowIntensity: 32, backgroundShadowBlur: 10, backgroundShadowSpread: 0, backgroundShadowX: 0, backgroundShadowY: 2,
     ...(config.typography ?? {})
   };
   const patchTypography = (patch: Partial<typeof typography>) => update((d) => {
@@ -405,6 +407,34 @@ export function TypographyTab() {
       </SectionBlock>
       <SectionBlock title="Shadow teks kecil / penjelasan">
         <ShadowControls title="teks kecil" enabled={typography.mutedShadowEnabled} color={typography.mutedShadowColor} intensity={typography.mutedShadowIntensity} onToggle={(v) => patchTypography({ mutedShadowEnabled: v })} onColor={(v) => patchTypography({ mutedShadowColor: v })} onIntensity={(v) => patchTypography({ mutedShadowIntensity: v })} />
+      </SectionBlock>
+      <SectionBlock title="Shadow teks di bar navigasi" description="Pengaturan ini hanya memengaruhi tulisan pada bar menu atas. Nama setiap menu dapat diganti pada tab Identitas & Navigasi. Pengaturan shadow bar ini juga dipakai teks pada panel/kartu kaca dan footer.">
+        <div className="rounded-2xl border border-line bg-white/60 p-4 stack gap-3">
+          <SwitchField label="Aktifkan shadow teks bar" checked={typography.navShadowEnabled ?? true} onChange={(v) => patchTypography({ navShadowEnabled: v })} />
+          <ColorControl label="Warna shadow bar" value={typography.navShadowColor ?? "#000000"} onChange={(v) => patchTypography({ navShadowColor: v })} />
+          <RangeField label="Intensitas / opacity bar" value={typography.navShadowIntensity ?? 24} min={0} max={100} suffix="%" onChange={(v) => patchTypography({ navShadowIntensity: v })} />
+          <RangeField label="Blur bar" value={typography.navShadowBlur ?? 8} min={0} max={40} suffix="px" onChange={(v) => patchTypography({ navShadowBlur: v })} />
+          <RangeField label="Sebaran / spread bar" value={typography.navShadowSpread ?? 0} min={0} max={20} step={1} suffix="px" onChange={(v) => patchTypography({ navShadowSpread: v })} />
+          <RangeField label="Kerapatan sebaran shadow bar" value={typography.navShadowDensity ?? 2} min={1} max={5} step={1} onChange={(v) => patchTypography({ navShadowDensity: v })} />
+          <Grid2>
+            <RangeField label="Posisi horizontal bar" value={typography.navShadowX ?? 0} min={-20} max={20} suffix="px" onChange={(v) => patchTypography({ navShadowX: v })} />
+            <RangeField label="Posisi vertikal bar" value={typography.navShadowY ?? 2} min={-20} max={20} suffix="px" onChange={(v) => patchTypography({ navShadowY: v })} />
+          </Grid2>
+        </div>
+      </SectionBlock>
+      <SectionBlock title="Shadow teks langsung di background" description="Pengaturan terpisah untuk teks halaman yang berada langsung di atas foto/video background, tidak termasuk tulisan di bar navigasi.">
+        <div className="rounded-2xl border border-line bg-white/60 p-4 stack gap-3">
+          <SwitchField label="Aktifkan shadow teks background" checked={typography.backgroundShadowEnabled ?? true} onChange={(v) => patchTypography({ backgroundShadowEnabled: v })} />
+          <ColorControl label="Warna shadow background" value={typography.backgroundShadowColor ?? "#000000"} onChange={(v) => patchTypography({ backgroundShadowColor: v })} />
+          <RangeField label="Intensitas / opacity background" value={typography.backgroundShadowIntensity ?? 32} min={0} max={100} suffix="%" onChange={(v) => patchTypography({ backgroundShadowIntensity: v })} />
+          <RangeField label="Blur background" value={typography.backgroundShadowBlur ?? 10} min={0} max={40} suffix="px" onChange={(v) => patchTypography({ backgroundShadowBlur: v })} />
+          <RangeField label="Sebaran / spread background" value={typography.backgroundShadowSpread ?? 0} min={0} max={20} step={1} suffix="px" onChange={(v) => patchTypography({ backgroundShadowSpread: v })} />
+          <RangeField label="Kerapatan sebaran shadow background" value={typography.backgroundShadowDensity ?? 2} min={1} max={5} step={1} onChange={(v) => patchTypography({ backgroundShadowDensity: v })} />
+          <Grid2>
+            <RangeField label="Posisi horizontal background" value={typography.backgroundShadowX ?? 0} min={-20} max={20} suffix="px" onChange={(v) => patchTypography({ backgroundShadowX: v })} />
+            <RangeField label="Posisi vertikal background" value={typography.backgroundShadowY ?? 2} min={-20} max={20} suffix="px" onChange={(v) => patchTypography({ backgroundShadowY: v })} />
+          </Grid2>
+        </div>
       </SectionBlock>
     </div>
   );
