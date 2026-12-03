@@ -390,6 +390,22 @@ export function TypographyTab() {
   return (
     <div className="stack gap-5">
       <PanelHeader title="Keterbacaan & Warna Teks" description="Pilih warna dengan kotak warna atau masukkan kode HEX. Atur shadow teks besar dan kecil secara terpisah." />
+      <SectionBlock title="Warna teks berdasarkan lapisan" description="Kedua warna ini berdiri sendiri. Teks langsung di atas background tidak akan mengikuti warna teks di dalam bar/kartu kaca, begitu juga sebaliknya.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ColorControl label="Warna teks langsung di background" value={typography.backgroundTextColor ?? "#FFFFFF"} onChange={(v) => patchTypography({ backgroundTextColor: v })} />
+          <ColorControl label="Warna teks di dalam bar / kartu" value={typography.barTextColor ?? "#171923"} onChange={(v) => patchTypography({ barTextColor: v })} />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl p-4" style={{ background: "linear-gradient(135deg,#1687ed,#74c8ff)" }}>
+            <p className="font-semibold" style={{ color: typography.backgroundTextColor ?? "#FFFFFF" }}>Contoh teks background</p>
+            <p className="mt-1 text-sm" style={{ color: typography.backgroundTextColor ?? "#FFFFFF" }}>Warna ini hanya untuk teks langsung di background.</p>
+          </div>
+          <div className="glass rounded-2xl p-4">
+            <p className="font-semibold" style={{ color: typography.barTextColor ?? "#171923" }}>Contoh teks bar</p>
+            <p className="mt-1 text-sm" style={{ color: typography.barTextColor ?? "#171923" }}>Warna ini hanya untuk teks di bar/kartu.</p>
+          </div>
+        </div>
+      </SectionBlock>
       <SectionBlock title="Warna teks website">
         <div className="grid gap-4 sm:grid-cols-2">
           <ColorControl label="Teks besar saat background terang" value={typography.strongColor} onChange={(v) => patchTypography({ strongColor: v })} />
