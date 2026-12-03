@@ -481,3 +481,13 @@ label.field-label {
 :root[data-bg-tone="light"] .site-contrast-gradient { background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 34%, transparent 70%, rgba(255,255,255,.10)); }
 
 :root[data-bg-tone="dark"] .site-readable { --site-strong: var(--site-strong-dark, #fff); --site-muted: var(--site-muted-dark, #d1d5db); }
+
+/* Native range inputs: preserve direct thumb dragging on touch screens. */
+.admin-range { appearance: auto; -webkit-appearance: auto; display: block; min-height: 36px; width: 100%; touch-action: none; pointer-events: auto; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.admin-range::-webkit-slider-thumb { cursor: grab; touch-action: none; }
+.admin-range:active::-webkit-slider-thumb { cursor: grabbing; }
+.admin-range::-moz-range-thumb { cursor: grab; }
+.admin-range:active::-moz-range-thumb { cursor: grabbing; }
+.site-readable nav { --nav-shadow: var(--site-nav-shadow, none); }
+.site-readable nav button { text-shadow: var(--nav-shadow); }
+.site-readable main { --site-strong-shadow: var(--site-bg-shadow, var(--site-base-strong-shadow, none)); --site-muted-shadow: var(--site-bg-shadow, var(--site-base-muted-shadow, none)); }
