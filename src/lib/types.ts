@@ -180,6 +180,12 @@ export type TypographyConfig = {
   mutedColor: string;
   strongColorDark: string;
   mutedColorDark: string;
+  strongShadowEnabled: boolean;
+  strongShadowColor: string;
+  strongShadowIntensity: number;
+  mutedShadowEnabled: boolean;
+  mutedShadowColor: string;
+  mutedShadowIntensity: number;
 };
 
 export type SiteConfig = {

@@ -7,7 +7,11 @@ const img = (prompt: string, size: string) =>
   )}&image_size=${size}`;
 
 export const DEFAULT_CONFIG: SiteConfig = {
-  typography: { strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB" },
+  typography: {
+    strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
+    strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
+    mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32
+  },
   music: { enabled: false, url: "", fileName: "", volume: 0.35 },
   identity: {
     siteName: "Kessoku Family",
