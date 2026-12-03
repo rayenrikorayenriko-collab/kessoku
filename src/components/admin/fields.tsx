@@ -140,7 +140,7 @@ export function RangeField({
       <input
         type="range"
         className="admin-range relative z-10 block w-full cursor-pointer accent-[color:var(--accent)]"
-        style={{ touchAction: "none", pointerEvents: "auto", userSelect: "none", WebkitTapHighlightColor: "transparent" }}
+        style={{ touchAction: "auto", pointerEvents: "auto", userSelect: "auto", WebkitTapHighlightColor: "transparent" }}
         value={value}
         min={min}
         max={max}
