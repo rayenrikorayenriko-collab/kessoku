@@ -18,7 +18,7 @@ export function Hero() {
     <section id="hero" className="relative pb-10 pt-28 sm:pt-32 md:pb-16 md:pt-40">
       <div className="wrap">
         <div
-          className={`mx-auto max-w-3xl text-center ${anim ? "reveal" : ""}`}
+          className={`text-background-group mx-auto max-w-3xl text-center ${anim ? "reveal" : ""}`}
         >
           <h1 className="mt-6 text-[clamp(2.4rem,9vw,4.75rem)] font-semibold leading-[1.02] text-ink">
             {hero.title}
