@@ -10,7 +10,9 @@ export const DEFAULT_CONFIG: SiteConfig = {
   typography: {
     strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
     strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
-    mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32
+    mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32,
+    navShadowEnabled: true, navShadowColor: "#000000", navShadowIntensity: 24, navShadowBlur: 8, navShadowSpread: 0, navShadowDensity: 2, navShadowX: 0, navShadowY: 2,
+    backgroundShadowEnabled: true, backgroundShadowColor: "#000000", backgroundShadowIntensity: 32, backgroundShadowBlur: 10, backgroundShadowSpread: 0, backgroundShadowDensity: 2, backgroundShadowX: 0, backgroundShadowY: 2
   },
   music: { enabled: false, url: "", fileName: "", volume: 0.35 },
   identity: {

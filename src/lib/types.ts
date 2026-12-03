@@ -186,6 +186,22 @@ export type TypographyConfig = {
   mutedShadowEnabled: boolean;
   mutedShadowColor: string;
   mutedShadowIntensity: number;
+  navShadowEnabled?: boolean;
+  navShadowColor?: string;
+  navShadowIntensity?: number;
+  navShadowBlur?: number;
+  navShadowSpread?: number;
+  navShadowDensity?: number;
+  navShadowX?: number;
+  navShadowY?: number;
+  backgroundShadowEnabled?: boolean;
+  backgroundShadowColor?: string;
+  backgroundShadowIntensity?: number;
+  backgroundShadowBlur?: number;
+  backgroundShadowSpread?: number;
+  backgroundShadowDensity?: number;
+  backgroundShadowX?: number;
+  backgroundShadowY?: number;
 };
 
 export type SiteConfig = {
