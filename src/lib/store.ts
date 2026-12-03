@@ -213,4 +213,16 @@ export async function uploadMedia(file: File): Promise<string> {
   });
 }
 
+
+export async function deleteMedia(publicUrl: string): Promise<void> {
+  const supabase = getSupabase();
+  if (!supabase || !publicUrl) return;
+  const marker = `/storage/v1/object/public/${SUPABASE_BUCKET}/`;
+  const index = publicUrl.indexOf(marker);
+  if (index < 0) return;
+  const path = decodeURIComponent(publicUrl.slice(index + marker.length).split("?")[0]);
+  const { error } = await supabase.storage.from(SUPABASE_BUCKET).remove([path]);
+  if (error) throw new Error(error.message);
+}
+
 export { isSupabaseConfigured, DEFAULT_CONFIG };

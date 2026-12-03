@@ -34,6 +34,8 @@ export type BackgroundConfig = {
   overlayOpacity: number; // 0 - 1
   /** Extra backgrounds visitors can pick from the in-page settings menu. */
   presets: BackgroundPreset[];
+  blurPx?: number;
+  brightnessPercent?: number;
 };
 
 export type LinkButton = { label: string; href: string };
@@ -171,7 +173,10 @@ export type JoinConfig = {
   url: string;
 };
 
+export type MusicConfig = { enabled: boolean; url: string; fileName: string; volume: number };
+
 export type SiteConfig = {
+  music?: MusicConfig;
   identity: IdentityConfig;
   background: BackgroundConfig;
   hero: HeroConfig;

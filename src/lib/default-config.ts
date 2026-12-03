@@ -7,6 +7,7 @@ const img = (prompt: string, size: string) =>
   )}&image_size=${size}`;
 
 export const DEFAULT_CONFIG: SiteConfig = {
+  music: { enabled: false, url: "", fileName: "", volume: 0.35 },
   identity: {
     siteName: "Kessoku Family",
     brandMark: "KSF",
@@ -34,6 +35,8 @@ export const DEFAULT_CONFIG: SiteConfig = {
     ),
     fadeBottom: true,
     overlayOpacity: 0.72,
+    blurPx: 0,
+    brightnessPercent: 100,
     presets: [
       {
         id: "bg-plain",
