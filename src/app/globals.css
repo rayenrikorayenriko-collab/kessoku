@@ -483,11 +483,20 @@ label.field-label {
 :root[data-bg-tone="dark"] .site-readable { --site-strong: var(--site-strong-dark, #fff); --site-muted: var(--site-muted-dark, #d1d5db); }
 
 /* Native range inputs: preserve direct thumb dragging on touch screens. */
-.admin-range { appearance: auto; -webkit-appearance: auto; display: block; min-height: 36px; width: 100%; touch-action: none; pointer-events: auto; user-select: none; -webkit-user-select: none; cursor: pointer; }
-.admin-range::-webkit-slider-thumb { cursor: grab; touch-action: none; }
+.admin-range { appearance: auto; -webkit-appearance: slider-horizontal; display: block; min-height: 40px; width: 100%; touch-action: auto; pointer-events: auto; user-select: auto; -webkit-user-select: auto; cursor: ew-resize; position: relative; z-index: 20; }
+.admin-range::-webkit-slider-thumb { cursor: grab; }
 .admin-range:active::-webkit-slider-thumb { cursor: grabbing; }
 .admin-range::-moz-range-thumb { cursor: grab; }
 .admin-range:active::-moz-range-thumb { cursor: grabbing; }
 .site-readable nav { --nav-shadow: var(--site-nav-shadow, none); }
-.site-readable nav button { text-shadow: var(--nav-shadow); }
+.site-readable nav button { text-shadow: var(--nav-shadow) !important; }
+/* Text on glass bars/cards (including the footer) follows the independent bar controls. */
+.site-readable .glass :is(.text-ink, .text-ink-soft, .text-ink-muted, .text-ink-faint),
+.site-readable .glass-strong :is(.text-ink, .text-ink-soft, .text-ink-muted, .text-ink-faint) { text-shadow: var(--site-nav-shadow, none); }
+.site-readable .glass input, .site-readable .glass-strong input,
+.site-readable .glass select, .site-readable .glass-strong select,
+.site-readable .glass textarea, .site-readable .glass-strong textarea { text-shadow: var(--site-nav-shadow, none); }
+.site-readable footer { --site-strong-shadow: var(--site-nav-shadow, none); --site-muted-shadow: var(--site-nav-shadow, none); }
+.site-readable footer .text-ink, .site-readable footer .text-ink-soft,
+.site-readable footer .text-ink-muted, .site-readable footer .text-ink-faint { text-shadow: var(--site-nav-shadow, none); }
 .site-readable main { --site-strong-shadow: var(--site-bg-shadow, var(--site-base-strong-shadow, none)); --site-muted-shadow: var(--site-bg-shadow, var(--site-base-muted-shadow, none)); }
