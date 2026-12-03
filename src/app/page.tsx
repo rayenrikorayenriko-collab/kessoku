@@ -27,7 +27,7 @@ export default function HomePage() {
   useScrollReveal(revealEnabled, [config, animations, ready]);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="site-readable relative min-h-screen" style={{ "--site-strong": config.typography?.strongColor ?? "#171923", "--site-muted": config.typography?.mutedColor ?? "#666B78", "--site-strong-dark": config.typography?.strongColorDark ?? "#FFFFFF", "--site-muted-dark": config.typography?.mutedColorDark ?? "#D1D5DB" } as React.CSSProperties}>
       <BackgroundLayer />
       <BackgroundMusic />
 
