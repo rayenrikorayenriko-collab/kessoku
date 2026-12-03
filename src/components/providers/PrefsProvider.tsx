@@ -14,15 +14,19 @@ export type Prefs = {
   backgroundId: string;
   /** Visitor-level animation switch (in addition to the admin setting). */
   animations: boolean;
+  blurPx: number;
+  brightnessPercent: number;
 };
 
 const STORAGE_KEY = "ksf:prefs";
 
-const DEFAULT_PREFS: Prefs = { backgroundId: "default", animations: true };
+const DEFAULT_PREFS: Prefs = { backgroundId: "default", animations: true, blurPx: 0, brightnessPercent: 100 };
 
 type PrefsContextValue = Prefs & {
   setBackground: (id: string) => void;
   setAnimations: (value: boolean) => void;
+  setBlur: (value: number) => void;
+  setBrightness: (value: number) => void;
   reset: () => void;
 };
 
@@ -57,11 +61,13 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     (value: boolean) => persist({ ...prefs, animations: value }),
     [persist, prefs]
   );
+  const setBlur = useCallback((value: number) => persist({ ...prefs, blurPx: Math.min(20, Math.max(0, value)) }), [persist, prefs]);
+  const setBrightness = useCallback((value: number) => persist({ ...prefs, brightnessPercent: Math.min(150, Math.max(50, value)) }), [persist, prefs]);
   const reset = useCallback(() => persist(DEFAULT_PREFS), [persist]);
 
   const value = useMemo<PrefsContextValue>(
-    () => ({ ...prefs, setBackground, setAnimations, reset }),
-    [prefs, setBackground, setAnimations, reset]
+    () => ({ ...prefs, setBackground, setAnimations, setBlur, setBrightness, reset }),
+    [prefs, setBackground, setAnimations, setBlur, setBrightness, reset]
   );
 
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
