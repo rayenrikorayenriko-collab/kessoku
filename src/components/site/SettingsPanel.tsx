@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useConfig } from "@/components/providers/ConfigProvider";
 import { usePrefs } from "@/components/providers/PrefsProvider";
 import { Icon } from "@/components/ui/Icon";
@@ -15,6 +15,35 @@ type Option = {
   preview: string;
 };
 
+function VideoThumbnail({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [frame, setFrame] = useState("");
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const capture = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 320;
+        canvas.height = video.videoHeight || 180;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Canvas unavailable");
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        setFrame(canvas.toDataURL("image/jpeg", 0.78));
+      } catch { setFailed(true); }
+    };
+    video.addEventListener("loadeddata", capture, { once: true });
+    video.addEventListener("error", () => setFailed(true), { once: true });
+    return () => video.removeEventListener("loadeddata", capture);
+  }, [src]);
+  return <>
+    <video ref={videoRef} src={src} muted playsInline preload="auto" crossOrigin="anonymous" className="hidden" />
+    {frame ? <img src={frame} alt="" className="h-full w-full object-cover" /> : <span className="block h-full w-full bg-gradient-to-br from-slate-200 via-white to-slate-300" />}
+    {failed ? <span className="sr-only">Pratinjau video tidak tersedia</span> : null}
+  </>;
+}
+
 export function SettingsPanel({
   open,
   onClose
@@ -23,7 +52,7 @@ export function SettingsPanel({
   onClose: () => void;
 }) {
   const { config } = useConfig();
-  const { backgroundId, setBackground, animations, setAnimations } = usePrefs();
+  const { backgroundId, setBackground, animations, setAnimations, blurPx, setBlur, brightnessPercent, setBrightness } = usePrefs();
   const [mounted, setMounted] = useState(false);
 
   useBodyLock(open);
@@ -54,14 +83,14 @@ export function SettingsPanel({
       label: "Default (bawaan admin)",
       type: bg.type,
       color: bg.color,
-      preview: bg.mobileUrl || bg.desktopUrl
+      preview: bg.mobileUrl || bg.desktopUrl || "/bg-studio-preview.svg"
     },
     ...(bg.presets ?? []).map((preset: BackgroundPreset) => ({
       id: preset.id,
       label: preset.label,
       type: preset.type,
       color: preset.color,
-      preview: preset.mobileUrl || preset.desktopUrl
+      preview: preset.mobileUrl || preset.desktopUrl || (preset.id === "bg-soft" ? "/bg-studio-preview.svg" : preset.id === "bg-ink" ? "/bg-monochrome-preview.svg" : "")
     }))
   ];
 
@@ -121,12 +150,14 @@ export function SettingsPanel({
                     style={{ backgroundColor: option.color }}
                   >
                     {option.type !== "plain" && option.preview ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={option.preview}
-                        alt=""
-                        className="h-full w-full object-cover"
-                      />
+                      option.type === "video" ? (
+                        <VideoThumbnail src={option.preview} />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={option.preview} alt="" loading="lazy" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.parentElement?.classList.add("bg-gradient-to-br", "from-slate-100", "via-white", "to-slate-300"); }} />
+                      )
+                    ) : option.type !== "plain" ? (
+                      <span className="block h-full w-full bg-gradient-to-br from-slate-100 via-white to-slate-200" />
                     ) : null}
                   </span>
                   <span className="mt-2 flex items-center justify-between gap-2 px-0.5">
@@ -140,6 +171,17 @@ export function SettingsPanel({
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        <div className="mt-7 space-y-5">
+          <div>
+            <label className="field-label flex items-center justify-between"><span>Intensitas Blur</span><span>{blurPx} px</span></label>
+            <input aria-label="Intensitas blur background" type="range" min={0} max={20} step={1} value={blurPx} onChange={(event) => setBlur(Number(event.target.value))} className="w-full accent-[color:var(--accent)]" />
+          </div>
+          <div>
+            <label className="field-label flex items-center justify-between"><span>Kecerahan Background</span><span>{brightnessPercent}%</span></label>
+            <input aria-label="Kecerahan background" type="range" min={50} max={150} step={1} value={brightnessPercent} onChange={(event) => setBrightness(Number(event.target.value))} className="w-full accent-[color:var(--accent)]" />
           </div>
         </div>
 

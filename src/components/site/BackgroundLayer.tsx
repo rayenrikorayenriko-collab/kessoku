@@ -13,7 +13,7 @@ import type { BackgroundPreset } from "@/lib/types";
  */
 export function BackgroundLayer() {
   const { config } = useConfig();
-  const { backgroundId } = usePrefs();
+  const { backgroundId, blurPx, brightnessPercent } = usePrefs();
   const isMobile = useMediaQuery("(max-width: 640px)");
 
   const active = useMemo(() => {
@@ -37,6 +37,8 @@ export function BackgroundLayer() {
   const source =
     isMobile && active.mobileUrl ? active.mobileUrl : active.desktopUrl;
   const veil = config.background.overlayOpacity;
+  const blur = Math.min(20, Math.max(0, blurPx ?? config.background.blurPx ?? 0));
+  const brightness = Math.min(150, Math.max(50, brightnessPercent ?? config.background.brightnessPercent ?? 100));
 
   const maskStyle = config.background.fadeBottom
     ? {
@@ -50,7 +52,7 @@ export function BackgroundLayer() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden [transform:translateZ(0)]"
       style={{ backgroundColor: active.color || "#ffffff" }}
     >
       {active.type !== "plain" && source ? (
@@ -62,8 +64,8 @@ export function BackgroundLayer() {
             muted
             loop
             playsInline
-            className="h-full w-full object-cover"
-            style={maskStyle}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ ...maskStyle, filter: `blur(${blur}px) brightness(${brightness}%)`, transform: blur ? "scale(1.16)" : "translateZ(0)", willChange: "filter, transform" }}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
@@ -71,8 +73,8 @@ export function BackgroundLayer() {
             key={source}
             src={source}
             alt=""
-            className="h-full w-full object-cover"
-            style={maskStyle}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ ...maskStyle, filter: `blur(${blur}px) brightness(${brightness}%)`, transform: blur ? "scale(1.16)" : "translateZ(0)", willChange: "filter, transform" }}
           />
         )
       ) : null}

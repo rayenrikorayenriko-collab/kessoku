@@ -54,10 +54,7 @@ export function Footer({ onOpenSettings }: { onOpenSettings: () => void }) {
               © {new Date().getFullYear()} {config.identity.siteName}. Seluruh hak
               dilindungi.
             </p>
-            <p className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Dibuat dengan standar premium untuk keluarga besar KSF
-            </p>
+
           </div>
         </div>
       </div>
