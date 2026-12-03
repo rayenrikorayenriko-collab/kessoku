@@ -14,7 +14,8 @@ import {
   IdentityTab,
   MediaTab,
   MusicTab,
-  TextsTab
+  TextsTab,
+  TypographyTab
 } from "@/components/admin/tabs/ContentTabs";
 import {
   CertificationsTab,
@@ -37,6 +38,7 @@ type TabDef = {
 const TABS: TabDef[] = [
   { id: "identity", label: "Identitas & Navigasi", group: "Konten", icon: "settings", Component: IdentityTab },
   { id: "texts", label: "Teks & Tombol", group: "Konten", icon: "pencil", Component: TextsTab },
+  { id: "typography", label: "Warna & Keterbacaan Teks", group: "Tampilan", icon: "settings", Component: TypographyTab },
   { id: "background", label: "Background", group: "Tampilan", icon: "sun", Component: BackgroundTab },
   { id: "music", label: "Musik Background", group: "Tampilan", icon: "video", Component: MusicTab },
   { id: "media", label: "Foto & Kalung", group: "Tampilan", icon: "image", Component: MediaTab },
