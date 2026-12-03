@@ -52,7 +52,7 @@ export function SettingsPanel({
   onClose: () => void;
 }) {
   const { config } = useConfig();
-  const { backgroundId, setBackground, animations, setAnimations, blurPx, setBlur, brightnessPercent, setBrightness } = usePrefs();
+  const { backgroundId, setBackground, animations, setAnimations } = usePrefs();
   const [mounted, setMounted] = useState(false);
 
   useBodyLock(open);
@@ -171,17 +171,6 @@ export function SettingsPanel({
                 </button>
               );
             })}
-          </div>
-        </div>
-
-        <div className="mt-7 space-y-5">
-          <div>
-            <label className="field-label flex items-center justify-between"><span>Intensitas Blur</span><span>{blurPx} px</span></label>
-            <input aria-label="Intensitas blur background" type="range" min={0} max={20} step={1} value={blurPx} onChange={(event) => setBlur(Number(event.target.value))} className="w-full accent-[color:var(--accent)]" />
-          </div>
-          <div>
-            <label className="field-label flex items-center justify-between"><span>Kecerahan Background</span><span>{brightnessPercent}%</span></label>
-            <input aria-label="Kecerahan background" type="range" min={50} max={150} step={1} value={brightnessPercent} onChange={(event) => setBrightness(Number(event.target.value))} className="w-full accent-[color:var(--accent)]" />
           </div>
         </div>
 
