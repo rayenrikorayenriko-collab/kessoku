@@ -15,6 +15,8 @@
   --accent: #c8102e;
   --accent-soft: #e23b4e;
   --accent-tint: #fdf2f3;
+  --background-text-color: #FFFFFF;
+  --bar-text-color: #171923;
 
   --glass-bg: rgba(255, 255, 255, 0.74);
   --glass-bg-strong: rgba(255, 255, 255, 0.9);
@@ -500,3 +502,22 @@ label.field-label {
 .site-readable footer .text-ink, .site-readable footer .text-ink-soft,
 .site-readable footer .text-ink-muted, .site-readable footer .text-ink-faint { text-shadow: var(--site-nav-shadow, none); }
 .site-readable main { --site-strong-shadow: var(--site-bg-shadow, var(--site-base-strong-shadow, none)); --site-muted-shadow: var(--site-bg-shadow, var(--site-base-muted-shadow, none)); }
+
+
+/* Independent text colors: direct-on-background vs glass/bar surfaces. */
+.text-background-group .text-ink,
+.text-background-group .text-ink-soft,
+.text-background-group .text-ink-muted,
+.text-background-group .text-ink-faint {
+  color: var(--background-text-color) !important;
+}
+.glass .text-ink,
+.glass .text-ink-soft,
+.glass .text-ink-muted,
+.glass .text-ink-faint,
+.glass-strong .text-ink,
+.glass-strong .text-ink-soft,
+.glass-strong .text-ink-muted,
+.glass-strong .text-ink-faint {
+  color: var(--bar-text-color) !important;
+}
