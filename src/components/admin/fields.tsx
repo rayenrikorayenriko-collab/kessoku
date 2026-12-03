@@ -139,12 +139,13 @@ export function RangeField({
       </span>
       <input
         type="range"
-        className="w-full accent-[color:var(--accent)]"
+        className="admin-range relative z-10 block w-full cursor-pointer accent-[color:var(--accent)]"
+        style={{ touchAction: "none", pointerEvents: "auto", userSelect: "none", WebkitTapHighlightColor: "transparent" }}
         value={value}
         min={min}
         max={max}
         step={step}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={(event) => onChange(Number(event.currentTarget.value))}
       />
     </label>
   );
