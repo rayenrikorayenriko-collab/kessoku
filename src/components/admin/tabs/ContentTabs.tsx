@@ -423,6 +423,24 @@ export function BackgroundTab() {
           step={0.02}
           onChange={(value) => update((d) => void (d.background.overlayOpacity = value))}
         />
+        <RangeField
+          label="Intensitas blur background"
+          value={bg.blurPx ?? 0}
+          min={0}
+          max={20}
+          step={1}
+          suffix=" px"
+          onChange={(value) => update((d) => void (d.background.blurPx = value))}
+        />
+        <RangeField
+          label="Kecerahan background"
+          value={bg.brightnessPercent ?? 100}
+          min={50}
+          max={150}
+          step={1}
+          suffix="%"
+          onChange={(value) => update((d) => void (d.background.brightnessPercent = value))}
+        />
       </SectionBlock>
 
       <SectionBlock
