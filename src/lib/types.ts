@@ -176,6 +176,9 @@ export type JoinConfig = {
 export type MusicConfig = { enabled: boolean; url: string; fileName: string; volume: number };
 
 export type TypographyConfig = {
+  /** Independent foreground text colors for background and glass/bar layers. */
+  backgroundTextColor?: string;
+  barTextColor?: string;
   strongColor: string;
   mutedColor: string;
   strongColorDark: string;

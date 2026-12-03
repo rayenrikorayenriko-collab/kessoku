@@ -8,6 +8,7 @@ const img = (prompt: string, size: string) =>
 
 export const DEFAULT_CONFIG: SiteConfig = {
   typography: {
+    backgroundTextColor: "#FFFFFF", barTextColor: "#171923",
     strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
     strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
     mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32,
