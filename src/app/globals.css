@@ -459,3 +459,16 @@ label.field-label {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+
+/* Subtle adaptive-looking edge contrast for text sitting directly on imagery. */
+main > section h2,
+main > section h1,
+main > section .site-background-text {
+  -webkit-text-stroke: 0.18px rgba(255,255,255,0.42);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.14), 0 0 10px rgba(255,255,255,0.18);
+}
+main > section .wrap > p,
+main > section .wrap > div > p:not(.glass p) {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.13), 0 0 8px rgba(255,255,255,0.18);
+}
