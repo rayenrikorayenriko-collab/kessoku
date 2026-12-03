@@ -10,19 +10,15 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={`scroll-mt-24 py-16 sm:py-20 md:py-28 ${className}`}>
+    <section id={id} className={`text-background-group scroll-mt-24 py-16 sm:py-20 md:py-28 ${className}`}>
       <div className="wrap">{children}</div>
     </section>
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-accent">
-      <span className="h-[6px] w-[6px] rounded-full bg-accent" />
-      {children}
-    </span>
-  );
+export function Eyebrow({ children: _children }: { children: ReactNode }) {
+  // Label eyebrow dan titik aksen merah disembunyikan secara global.
+  return null;
 }
 
 export function SectionHeading({
@@ -41,14 +37,13 @@ export function SectionHeading({
   const isCenter = align === "center";
   return (
     <div
-      className={`reveal flex flex-col gap-6 ${
+      className={`text-background-group reveal flex flex-col gap-6 ${
         isCenter
           ? "items-center text-center"
           : "md:flex-row md:items-end md:justify-between"
       }`}
     >
       <div className={isCenter ? "max-w-2xl" : "max-w-2xl"}>
-        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h2 className="mt-4 text-[clamp(1.75rem,5vw,2.75rem)] font-semibold text-ink">
           {title}
         </h2>
