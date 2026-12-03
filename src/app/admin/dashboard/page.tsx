@@ -13,6 +13,7 @@ import {
   BackgroundTab,
   IdentityTab,
   MediaTab,
+  MusicTab,
   TextsTab
 } from "@/components/admin/tabs/ContentTabs";
 import {
@@ -37,6 +38,7 @@ const TABS: TabDef[] = [
   { id: "identity", label: "Identitas & Navigasi", group: "Konten", icon: "settings", Component: IdentityTab },
   { id: "texts", label: "Teks & Tombol", group: "Konten", icon: "pencil", Component: TextsTab },
   { id: "background", label: "Background", group: "Tampilan", icon: "sun", Component: BackgroundTab },
+  { id: "music", label: "Musik Background", group: "Tampilan", icon: "video", Component: MusicTab },
   { id: "media", label: "Foto & Kalung", group: "Tampilan", icon: "image", Component: MediaTab },
   { id: "animation", label: "Animasi", group: "Tampilan", icon: "flip", Component: AnimationTab },
   { id: "internships", label: "Pengalaman Magang", group: "Bagian", icon: "briefcase", Component: InternshipsTab },
