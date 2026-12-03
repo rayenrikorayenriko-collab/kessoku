@@ -26,8 +26,29 @@ export default function HomePage() {
   const revealEnabled = config.animation.enabled && animations;
   useScrollReveal(revealEnabled, [config, animations, ready]);
 
+  const typography = {
+    strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB",
+    strongShadowEnabled: true, strongShadowColor: "#000000", strongShadowIntensity: 42,
+    mutedShadowEnabled: true, mutedShadowColor: "#000000", mutedShadowIntensity: 32,
+    ...(config.typography ?? {})
+  };
+  const safeColor = (value: string, fallback: string) => /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
+  const shadow = (enabled: boolean, color: string, intensity: number, blur: number) => {
+    const amount = Math.max(0, Math.min(100, Number(intensity) || 0));
+    if (!enabled || amount === 0) return "none";
+    const safe = safeColor(color, "#000000");
+    return `0 1px 2px color-mix(in srgb, ${safe} ${amount}%, transparent), 0 3px ${blur}px color-mix(in srgb, ${safe} ${Math.round(amount * 0.65)}%, transparent)`;
+  };
+
   return (
-    <div className="site-readable relative min-h-screen" style={{ "--site-strong": config.typography?.strongColor ?? "#171923", "--site-muted": config.typography?.mutedColor ?? "#666B78", "--site-strong-dark": config.typography?.strongColorDark ?? "#FFFFFF", "--site-muted-dark": config.typography?.mutedColorDark ?? "#D1D5DB" } as React.CSSProperties}>
+    <div className="site-readable relative min-h-screen" style={{
+      "--site-strong": safeColor(typography.strongColor, "#171923"),
+      "--site-muted": safeColor(typography.mutedColor, "#666B78"),
+      "--site-strong-dark": safeColor(typography.strongColorDark, "#FFFFFF"),
+      "--site-muted-dark": safeColor(typography.mutedColorDark, "#D1D5DB"),
+      "--site-strong-shadow": shadow(typography.strongShadowEnabled, typography.strongShadowColor, typography.strongShadowIntensity, 12),
+      "--site-muted-shadow": shadow(typography.mutedShadowEnabled, typography.mutedShadowColor, typography.mutedShadowIntensity, 9)
+    } as React.CSSProperties}>
       <BackgroundLayer />
       <BackgroundMusic />
 

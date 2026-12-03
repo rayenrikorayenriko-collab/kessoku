@@ -461,24 +461,6 @@ label.field-label {
 }
 
 
-/* Subtle adaptive-looking edge contrast for text sitting directly on imagery. */
-main > section h2,
-main > section h1,
-main > section .site-background-text {
-  -webkit-text-stroke: 0.18px rgba(255,255,255,0.42);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.14), 0 0 10px rgba(255,255,255,0.18);
-}
-main > section .wrap > p,
-main > section .wrap > div > p:not(.glass p) {
-  text-shadow: 0 1px 2px rgba(0,0,0,0.13), 0 0 8px rgba(255,255,255,0.18);
-}
-
-
-/* Subtle white halo improves the legibility of small explanatory copy over photos/videos. */
-.text-ink-muted {
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.88), 0 0 5px rgba(255, 255, 255, 0.58);
-}
-
 /* Adaptive text contrast for the public website. */
 .site-readable .text-ink,
 .site-readable .text-ink-soft,
@@ -495,9 +477,7 @@ main > section .wrap > div > p:not(.glass p) {
   text-shadow: var(--site-muted-shadow, 0 1px 3px rgba(255,255,255,.9), 0 2px 8px rgba(0,0,0,.12));
 }
 .site-contrast-gradient { pointer-events:none; background:linear-gradient(180deg, rgba(0,0,0,.025), transparent 28%, transparent 72%, rgba(0,0,0,.035)); transition:background .35s ease; }
-:root[data-bg-tone="dark"] .site-readable { --site-strong-shadow: 0 1px 2px rgba(0,0,0,.92), 0 3px 12px rgba(0,0,0,.72); --site-muted-shadow: 0 1px 2px rgba(0,0,0,.95), 0 2px 9px rgba(0,0,0,.7); }
 :root[data-bg-tone="dark"] .site-contrast-gradient { background:linear-gradient(180deg, rgba(0,0,0,.16), transparent 34%, transparent 70%, rgba(0,0,0,.2)); }
-:root[data-bg-tone="light"] .site-readable { --site-strong-shadow: 0 1px 2px rgba(255,255,255,.95), 0 2px 9px rgba(255,255,255,.72), 0 2px 8px rgba(0,0,0,.10); --site-muted-shadow: 0 1px 2px rgba(255,255,255,.98), 0 2px 8px rgba(255,255,255,.85), 0 1px 5px rgba(0,0,0,.12); }
 :root[data-bg-tone="light"] .site-contrast-gradient { background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 34%, transparent 70%, rgba(255,255,255,.10)); }
 
 :root[data-bg-tone="dark"] .site-readable { --site-strong: var(--site-strong-dark, #fff); --site-muted: var(--site-muted-dark, #d1d5db); }
