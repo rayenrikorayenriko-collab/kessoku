@@ -349,6 +349,27 @@ export function TextsTab() {
 /* Background                                                                 */
 /* -------------------------------------------------------------------------- */
 
+export function TypographyTab() {
+  const { config, update } = useConfig();
+  const typography = config.typography ?? { strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB" };
+  return (
+    <div className="stack gap-5">
+      <PanelHeader title="Keterbacaan & Warna Teks" description="Atur warna teks utama dan teks penjelasan. Bayangan dan lapisan kontras akan menyesuaikan otomatis dengan background terang atau gelap." />
+      <SectionBlock title="Warna teks website">
+        <TextField label="Warna teks besar / utama (HEX)" value={typography.strongColor} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), strongColor: value }; })} hint="Contoh: #171923" />
+        <TextField label="Warna teks kecil / penjelasan (HEX)" value={typography.mutedColor} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), mutedColor: value }; })} hint="Dipakai otomatis pada background terang, contoh #666B78" />
+        <TextField label="Warna teks besar saat background gelap (HEX)" value={typography.strongColorDark} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), strongColorDark: value }; })} hint="Default putih: #FFFFFF" />
+        <TextField label="Warna teks kecil saat background gelap (HEX)" value={typography.mutedColorDark} onChange={(value) => update((d) => { d.typography = { ...(d.typography ?? typography), mutedColorDark: value }; })} hint="Default abu-abu terang: #D1D5DB" />
+        <div className="rounded-2xl border border-line bg-white/70 p-4">
+          <p className="text-sm font-semibold" style={{ color: typography.strongColor }}>Contoh teks utama Kessoku Family</p>
+          <p className="mt-1 text-xs" style={{ color: typography.mutedColor }}>Contoh teks kecil sebagai penjelasan akan memakai warna ini.</p>
+          <p className="mt-3 text-[11px] text-ink-muted">Kontras adaptif aktif: bayangan teks dan gradient lembut menyesuaikan tingkat terang background secara otomatis.</p>
+        </div>
+      </SectionBlock>
+    </div>
+  );
+}
+
 export function BackgroundTab() {
   const { config, update } = useConfig();
   const bg = config.background;
