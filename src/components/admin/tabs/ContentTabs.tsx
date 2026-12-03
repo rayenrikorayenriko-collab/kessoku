@@ -12,6 +12,8 @@ import {
 } from "@/components/admin/fields";
 import { Icon } from "@/components/ui/Icon";
 import { uid } from "@/lib/utils";
+import { uploadMedia, deleteMedia } from "@/lib/store";
+import { useState } from "react";
 
 /* -------------------------------------------------------------------------- */
 /* Identitas website & navigasi                                               */
@@ -603,4 +605,57 @@ export function AnimationTab() {
       </SectionBlock>
     </div>
   );
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Musik background                                                          */
+/* -------------------------------------------------------------------------- */
+export function MusicTab() {
+  const { config, update } = useConfig();
+  const music = config.music ?? { enabled: false, url: "", fileName: "", volume: 0.35 };
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const onUpload = async (file?: File) => {
+    if (!file) return;
+    if (file.type !== "audio/mpeg" && !file.name.toLowerCase().endsWith(".mp3")) {
+      setError("Pilih file MP3."); return;
+    }
+    setBusy(true); setError("");
+    try {
+      const url = await uploadMedia(file);
+      update((d) => { d.music = { ...(d.music ?? music), url, fileName: file.name }; });
+    } catch (e) { setError(e instanceof Error ? e.message : "Upload musik gagal."); }
+    finally { setBusy(false); }
+  };
+  const remove = async () => {
+    setBusy(true); setError("");
+    try {
+      await deleteMedia(music.url);
+      update((d) => { d.music = { ...(d.music ?? music), enabled: false, url: "", fileName: "" }; });
+    } catch (e) { setError(e instanceof Error ? e.message : "Penghapusan gagal."); }
+    finally { setBusy(false); }
+  };
+  return <div className="stack gap-5">
+    <PanelHeader title="Musik Background" description="Kelola musik MP3 untuk halaman publik. Browser dapat meminta interaksi pengunjung sebelum memutar audio." />
+    <SectionBlock title="File musik">
+      <div className="rounded-2xl border border-line bg-white/70 p-4">
+        <p className="text-sm font-medium text-ink">{music.fileName || "Belum ada musik"}</p>
+        <p className="mt-1 text-xs text-ink-muted">{music.url ? "File tersimpan pada media website." : "Unggah MP3 untuk mulai menggunakan musik background."}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <label className="btn btn-outline btn-sm cursor-pointer">
+            {busy ? "Memproses…" : music.url ? "Ganti MP3" : "Upload MP3"}
+            <input className="sr-only" type="file" accept="audio/mpeg,.mp3" disabled={busy} onChange={(e) => { void onUpload(e.target.files?.[0]); e.currentTarget.value = ""; }} />
+          </label>
+          {music.url ? <button className="btn btn-ghost btn-sm" type="button" disabled={busy} onClick={() => void remove()}>Hapus file</button> : null}
+        </div>
+        {error ? <p className="mt-3 text-xs text-accent">{error}</p> : null}
+      </div>
+    </SectionBlock>
+    <SectionBlock title="Kontrol pemutaran">
+      <SwitchField label="Aktifkan musik background" description="Diputar berulang setelah interaksi pertama pengunjung." checked={music.enabled} onChange={(v) => update((d) => { d.music = { ...(d.music ?? music), enabled: v }; })} />
+      <RangeField label={`Volume · ${Math.round(music.volume * 100)}%`} value={music.volume} min={0} max={1} step={0.01} onChange={(v) => update((d) => { d.music = { ...(d.music ?? music), volume: v }; })} />
+      {!music.url ? <p className="text-xs text-ink-muted">Upload file MP3 terlebih dahulu. Simpan perubahan melalui tombol di bagian bawah dashboard.</p> : null}
+    </SectionBlock>
+  </div>;
 }
