@@ -7,6 +7,7 @@ const img = (prompt: string, size: string) =>
   )}&image_size=${size}`;
 
 export const DEFAULT_CONFIG: SiteConfig = {
+  typography: { strongColor: "#171923", mutedColor: "#666B78", strongColorDark: "#FFFFFF", mutedColorDark: "#D1D5DB" },
   music: { enabled: false, url: "", fileName: "", volume: 0.35 },
   identity: {
     siteName: "Kessoku Family",

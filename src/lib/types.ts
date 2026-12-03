@@ -175,7 +175,15 @@ export type JoinConfig = {
 
 export type MusicConfig = { enabled: boolean; url: string; fileName: string; volume: number };
 
+export type TypographyConfig = {
+  strongColor: string;
+  mutedColor: string;
+  strongColorDark: string;
+  mutedColorDark: string;
+};
+
 export type SiteConfig = {
+  typography?: TypographyConfig;
   music?: MusicConfig;
   identity: IdentityConfig;
   background: BackgroundConfig;
